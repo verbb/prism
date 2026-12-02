@@ -34,4 +34,4 @@ View the entry and check that the literal heading tags are visible as sample cod
 
 ## Adjust the Editor
 
-Use the field settings to choose themes, languages, tab width, editor height and line numbers. Shared configuration is described on [Configuration](docs:get-started/configuration). Keep the allowed language choices aligned with the examples your site can display.
+Use the field settings to choose the theme, language, tab width, editor height and line numbers. Each field highlights one language, so create a separate field for each language your editors need, and make sure your front-end highlighting supports it. The defaults for new fields are described on [Configuration](docs:get-started/configuration).

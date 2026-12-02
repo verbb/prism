@@ -35,24 +35,6 @@ Choose a default syntax to highlight text with.
 
 
 ::: reference
-### `editorThemes`
-
-**Type:** `array` · **Default:** `[]`
-
-A collection of themes available for the field.
-:::
-
-
-::: reference
-### `editorLanguages`
-
-**Type:** `array` · **Default:** `[]`
-
-A collection of languages available for the field.
-:::
-
-
-::: reference
 ### `editorHeight`
 
 **Type:** `string` · **Default:** `'4'`
@@ -84,21 +66,9 @@ Choose whether line numbers are displayed or not.
 
 **Type:** `string` · **Default:** `''`
 
-The path to the theme directory where your custom CSS files are located.
+The path to a directory of custom theme CSS files. The **Theme** setting only lists the bundled themes, so a custom theme in this directory can't currently be selected for a field.
 :::
 
+## Available Themes and Languages
 
-### Themes
-You can show specific themes by listing the style handles e.g. `['prism-coy','prism-dark']`. Custom themes are specified by adding a key => value entry e.g. `['prism-my-custom-theme' => 'My Custom Title']`.
-
-```php
-'themes' => ['*', 'prism-my-custom-theme' => 'My Custom Title'],
-```
-
-Note: Custom themes must follow these rules:
-- Exist in a directory specified on the plugin settings screen
-- Be named after the handle. E.g `prism-my-custom-theme.css`
-- Be namespaced after the theme name e.g. `.prism-my-custom-theme .token { color: #000 }` - This is to prevent conflicts with Craft's styles
-
-### Languages
-Languages are configurable in the same way as themes. Use `['*']` to show all 177 languages, or just list the ones you'd like to show in the config. Custom languages aren't supported at this time, but may be in the future. 
+Every Prism field offers the same choices, which are the eight themes and 176 languages bundled with PrismJS. Each field uses one theme and highlights one language, set in its field settings.
