@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.10 - 2026-12-19
 
 ### Fixed
 - Fixed the example config file containing settings that Prism doesn’t use. It now shows the default field settings you can change.
