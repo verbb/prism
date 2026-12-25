@@ -83,13 +83,14 @@ class Service extends Component
             $requirements = explode(',', $requirements);
         }
 
-        // Recursively parse out other requirements
+        $files = [];
+
+        // Language files extend the ones they require as soon as they load, so each requirement comes after its own
         foreach ($requirements as $requirement) {
-            $requirements = array_merge($requirements, $this->getLanguageDefinitionRequirements($requirement));
+            $files = array_merge($files, $this->getLanguageDefinitionRequirements($requirement), [$requirement]);
         }
 
-        // Load dependencies in reverse order
-        return array_reverse($requirements);
+        return array_values(array_unique($files));
     }
 
 

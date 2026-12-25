@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed Prism fields for React TSX, Arduino and OpenCL not highlighting their language. Save existing fields again to apply the fix.
+
 ## 4.0.10 - 2026-12-19
 
 ### Fixed
