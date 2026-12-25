@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed Prism fields for React TSX, Arduino and OpenCL not highlighting their language. Save existing fields again to apply the fix.
+- Fixed empty Prism fields being treated as having a value, which showed an empty code block in templates and let required fields be left blank.
 
 ## 4.0.10 - 2026-12-19
 

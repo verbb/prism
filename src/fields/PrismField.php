@@ -48,6 +48,16 @@ class PrismField extends Field
     // Public Methods
     // =========================================================================
 
+    public function normalizeValue(mixed $value, ?ElementInterface $element): mixed
+    {
+        // The editor always ends its text with a line break, so an empty field is posted as one
+        if (is_string($value) && trim($value, "\r\n") === '') {
+            return '';
+        }
+
+        return parent::normalizeValue($value, $element);
+    }
+
     public function getSettingsHtml(): ?string
     {
         $settings = Prism::$plugin->getSettings();
