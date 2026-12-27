@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- Updated the frontend build toolchain to Vite 8.3.8.
+- Updated the frontend build toolchain to Vite 8.4.6.
 
 ### Fixed
 - Fixed Prism fields for React TSX, Arduino and OpenCL not highlighting their language. Save existing fields again to apply the fix.
