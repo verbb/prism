@@ -10,6 +10,7 @@ use craft\base\Field;
 use craft\helpers\Html;
 use craft\helpers\Json;
 
+use yii\base\InvalidArgumentException;
 use yii\db\Schema;
 
 class PrismField extends Field
@@ -136,7 +137,12 @@ class PrismField extends Field
 
         // Load asset bundles
         $prismAsset = $view->registerAssetBundle(PrismAsset::class);
-        $filesService->registerEditorThemeAssetBundle($this->editorThemeFile);
+
+        // Without a theme file the editor still works, just without the theme’s colors
+        if ($themeFile = $this->resolveThemeFile()) {
+            $filesService->registerEditorThemeAssetBundle($themeFile);
+        }
+
         $filesService->registerEditorLanguageAssetBundle($this->editorLanguageFiles);
 
         // Register the line numbers plugin js and css
@@ -171,6 +177,25 @@ class PrismField extends Field
             'editorHeight' => $this->editorHeight,
             'editorTabWidth' => $this->editorTabWidth,
         ]);
+    }
+
+    /**
+     * Returns the saved theme file, or finds it again if the plugin’s files or the custom themes directory have moved since the field was saved.
+     */
+    protected function resolveThemeFile(): string
+    {
+        if (is_file((string)Craft::getAlias($this->editorThemeFile, false))) {
+            return $this->editorThemeFile;
+        }
+
+        $filesService = Prism::$plugin->getFiles();
+
+        try {
+            return $filesService->getEditorFile($this->editorTheme . '.css', $filesService::PRISM_THEMES_DIR, Prism::$plugin->getSettings()->customThemesDir);
+        } catch (InvalidArgumentException) {
+            // The custom themes directory doesn't exist either
+            return '';
+        }
     }
 
     protected function getLanguageClass(): string

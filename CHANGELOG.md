@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed an error when opening an entry with a Prism field whose saved theme file has moved, such as a field last saved before Prism 4.0.5. Existing fields don’t need to be saved again.
+
 ## 4.0.11 - 2026-12-28
 
 ### Changed
